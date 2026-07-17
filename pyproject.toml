@@ -17,10 +17,10 @@ readme = 'README.md'
 requires-python = '>=3.10'
 license = {text = 'MIT License'}
 dependencies = [
-    'pymodbus >= 3.8',
+    'pymodbus >= 3.10',
     'systemd-python',
     'retrying',
-    'smax @ https://github.com/Smithsonian/smax-python/archive/refs/tags/v1.2.4.zip'
+    'smax @ https://github.com/Smithsonian/smax-python/archive/refs/tags/v1.2.5.zip'
 ]
 dynamic = ["version"]
 

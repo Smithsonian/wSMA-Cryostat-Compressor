@@ -4,8 +4,6 @@ import os
 
 from pymodbus.client import ModbusTcpClient, ModbusSerialClient
 
-from pymodbus.payload import BinaryPayloadDecoder
-from pymodbus.constants import Endian
 from pymodbus.exceptions import ModbusIOException
 
 from retrying import retry
@@ -172,7 +170,7 @@ class Inverter(object):
     def _read_registers(self, address, count=1, unit=1):
         """Read holding registers and check for errors, using the
         retrying module to retry up to 5 times."""
-        r = self._client.read_holding_registers(address, count=count, slave=unit)
+        r = self._client.read_holding_registers(address, count=count, device_id=unit)
         if _is_modbus_io_error(r):
             raise r
         else:

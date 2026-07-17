@@ -805,7 +805,7 @@ class Compressor(object):
 
         Returns:
             float: Python float read from the register."""
-        r = self._client.read_input_registers(addr, count=2, slave=1)
+        r = self._client.read_input_registers(addr, count=2, device_id=1)
         if r.isError():
             raise RuntimeError("Could not read register {}".format(addr))
         else:
@@ -822,7 +822,7 @@ class Compressor(object):
 
         Returns:
             int: Python int read from the register."""
-        r = self._client.read_input_registers(addr, count=2, slave=1)
+        r = self._client.read_input_registers(addr, count=2, device_id=1)
         if r.isError():
             raise RuntimeError("Could not read register {}".format(addr))
         else:
@@ -839,7 +839,7 @@ class Compressor(object):
 
         Returns:
             int: Python int read from the register."""
-        r = self._client.read_input_registers(addr, count=1, slave=1)
+        r = self._client.read_input_registers(addr, count=1, device_id=1)
         if r.isError():
             raise RuntimeError("Could not read register {}".format(addr))
         else:
@@ -855,7 +855,7 @@ class Compressor(object):
 
         Returns:
             int: Python int read from the register."""
-        r = self._client.read_input_registers(addr, count=1, slave=1)
+        r = self._client.read_input_registers(addr, count=1, device_id=1)
         if r.isError():
             raise RuntimeError("Could not read register {}".format(addr))
         else:
@@ -1201,7 +1201,7 @@ class Compressor(object):
             return None
         elif self._inverter=="internal":
             registers = self._client.convert_to_registers(int(freq*10), self._client.DATATYPE.INT16, word_order="little")
-            self._client.write_registers(self._inverter_set_freq_addr, registers, slave=1)
+            self._client.write_registers(self._inverter_set_freq_addr, registers, device_id=1)
         elif self._inverter.startswith("rs485"):
             self._inverterclient.set_frequency(freq)
         else:
@@ -1274,7 +1274,7 @@ class Compressor(object):
 
         Returns:
             str: serial number from the compressor"""
-        r = self._client.read_input_registers(self._serial_addr, count=1, slave=1)
+        r = self._client.read_input_registers(self._serial_addr, count=1, device_id=1)
         self._serial = r.registers[0]
         return self.serial
 
@@ -1283,7 +1283,7 @@ class Compressor(object):
 
         Returns:
             str: model name from the compressor"""
-        r = self._client.read_input_registers(self._model_addr, count=2, slave=1)
+        r = self._client.read_input_registers(self._model_addr, count=2, device_id=1)
         model = _model_code_to_string(r.registers[0].to_bytes(2, byteorder="big"))
         self._model = model
         return self.model
@@ -1299,7 +1299,7 @@ class Compressor(object):
 
     def on(self):
         """Turn the compressor on."""
-        w = self._client.write_registers(self._enable_addr, [0x0001], slave=1)
+        w = self._client.write_registers(self._enable_addr, [0x0001], device_id=1)
         if w.isError():
             raise RuntimeError("Could not command compressor to turn on")
         else:
@@ -1315,7 +1315,7 @@ class Compressor(object):
 
     def off(self):
         """Turn the compressor off."""
-        w = self._client.write_registers(self._enable_addr, [0x00FF], slave=1)
+        w = self._client.write_registers(self._enable_addr, [0x00FF], device_id=1)
         if w.isError():
             raise RuntimeError("Could not command compressor to turn off")
         else:
